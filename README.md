@@ -183,11 +183,7 @@ See [AWS-DEPLOYMENT.md](./AWS-DEPLOYMENT.md) for complete deployment guide.
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - [PDF-lib](https://pdf-lib.js.org/) - PDF manipulation
 - [PDF.js](https://mozilla.github.io/pdf.js/) - PDF rendering
