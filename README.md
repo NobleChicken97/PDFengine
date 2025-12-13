@@ -47,8 +47,8 @@ A full-featured PDF toolkit with AI-powered chat capabilities. Merge, split, ext
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/NobleChicken97/PDFengine.git
-cd PDFengine
+git clone https://github.com/NobleChicken97/lovepdfengine.git
+cd lovepdfengine
 ```
 
 ### 2. Setup Backend
@@ -129,30 +129,55 @@ LovePdfEngine/
 
 ### Health
 - `GET /api/health` - Server health check
+- `GET /api/health/ready` - Readiness check
+- `GET /api/health/live` - Liveness check
 
 ### PDF Operations
 - `POST /api/pdf/upload` - Upload PDF for processing
 - `GET /api/pdf/documents` - List uploaded documents
+- `GET /api/pdf/:id` - Get document info
+- `GET /api/pdf/:id/text` - Extract text from PDF
+- `DELETE /api/pdf/:id` - Delete document
 
 ### AI Chat
-- `POST /api/chat` - Send message and get AI response
 - `POST /api/chat/upload` - Upload PDF for chat
+- `POST /api/chat/message` - Send message and get AI response
+- `GET /api/chat/documents` - List chat documents
 - `DELETE /api/chat/documents/:id` - Remove document from chat
 
 ### PDF Generation
-- `POST /api/generate/markdown` - Convert Markdown to PDF
-- `POST /api/generate/text` - Convert text to PDF
+- `POST /api/generate/md-to-pdf` - Convert Markdown to PDF
+- `POST /api/generate/text-to-pdf` - Convert text to PDF
+
+### AI Services
+- `GET /api/ai/status` - AI service status
+- `POST /api/ai/enhance` - Enhance text with AI
+- `POST /api/ai/generate` - Generate content with AI
+
+### Storage (S3)
+- `GET /api/storage/status` - Storage status
+- `POST /api/storage/upload-url` - Get presigned upload URL
+- `POST /api/storage/download-url` - Get presigned download URL
 
 ## 🌐 Deployment
 
 ### AWS Deployment (Free Tier)
-See [AWS-DEPLOYMENT.md](./AWS-DEPLOYMENT.md) for complete deployment guide.
 
 **Architecture:**
-- **Backend**: EC2 t3.micro (free tier)
+- **Backend**: EC2 t3.micro (free tier) with PM2
 - **Storage**: S3 bucket (free tier)
 - **Frontend**: Cloudflare Pages (free)
 - **AI**: Gemini API (free tier - 1,500 req/day)
+
+**Quick Deploy to EC2:**
+```bash
+# On EC2 instance
+git clone https://github.com/NobleChicken97/lovepdfengine.git
+cd lovepdfengine/backend
+npm install && npm run build
+cp .env.example .env  # Edit with your keys
+pm2 start ecosystem.config.cjs
+```
 
 **Monthly Cost: $0**
 
@@ -183,7 +208,7 @@ See [AWS-DEPLOYMENT.md](./AWS-DEPLOYMENT.md) for complete deployment guide.
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-##  Acknowledgments
+## 🙏 Acknowledgments
 
 - [PDF-lib](https://pdf-lib.js.org/) - PDF manipulation
 - [PDF.js](https://mozilla.github.io/pdf.js/) - PDF rendering
