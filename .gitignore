@@ -1,0 +1,41 @@
+# AI Instructions (keep private)
+.github/
+
+# AWS Keys (NEVER commit!)
+aws_access_keys.md
+*.pem
+
+# Planning/Status docs (not needed in repo)
+plan.md
+status.md
+ideation.md
+tech-stack-research.md
+AWS-DEPLOYMENT.md
+scripts/nginx.conf
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env*.local
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS files
+Thumbs.db
